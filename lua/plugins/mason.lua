@@ -7,7 +7,7 @@ return {
             },
             registries = {
                 "github:mason-org/mason-registry",
-                "file:~/asl-validator-nvim/mason-registry",
+                -- "file:~/asl-validator-nvim/mason-registry",
             }
         }
     },
@@ -25,7 +25,7 @@ return {
                     "bashls",
                     "bicep",
                     "html",
-                    "hls",
+                    -- "hls",
                     "jsonls",
                     "lua_ls",
                     "pyright",
@@ -33,23 +33,11 @@ return {
                     "yamlls"
                 }
             }
-
-            require("mason-lspconfig").setup_handlers {
-                function(server_name)
-                    require("lspconfig")[server_name].setup {
-                        capabilities = require("cmp_nvim_lsp").default_capabilities(),
-                        on_attach = function() end
-                    }
-                end,
-                ["lua_ls"] = require("lsp.lua_ls"),
-                ["pyright"] = require("lsp.pyright"),
-                ["rust_analyzer"] = require("lsp.rust_analyzer"),
-                ["yamlls"] = require("lsp.yamlls")
-            }
         end
     },
     {
         "rshkarin/mason-nvim-lint",
+        commit = "910dadb99cb2bf0d5176026c7a4ab1861c4e561f",
         dependencies = {
             "williamboman/mason.nvim",
             "mfussenegger/nvim-lint",

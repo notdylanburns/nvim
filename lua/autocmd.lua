@@ -19,9 +19,9 @@ local autocmds = {
     lint = {
         { "BufRead,BufWritePost,InsertLeave", "*", [[ :lua require("lint").try_lint() ]] },
     },
-    project = {
-        { "VimEnter", "*", [[ :lua require("project").enter_project() ]] },
-    },
+    -- project = {
+    --     { "VimEnter", "*", [[ :lua require("project").enter_project() ]] },
+    -- },
     terminal_job = {
         { "TermOpen", "*", [[
             startinsert
